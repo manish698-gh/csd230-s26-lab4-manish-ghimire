@@ -9,26 +9,45 @@ import java.util.Objects;
 @Entity
 @DiscriminatorValue("MAGAZINE")
 public class MagazineEntity extends PublicationEntity {
+
     private int orderQty;
     private LocalDateTime currentIssue;
 
+    // Default constructor (required by JPA)
     public MagazineEntity() {
         super();
         this.currentIssue = LocalDateTime.now();
     }
 
-    public MagazineEntity(int orderQty, LocalDateTime currentIssue, String title, double price, int copies) {
+    // Parameterized constructor
+    public MagazineEntity(int orderQty, LocalDateTime currentIssue, String title, Double price, Integer copies) {
         super(title, price, copies);
         this.orderQty = orderQty;
         this.currentIssue = currentIssue;
     }
 
     // Getters and Setters
-    public int getOrderQty() { return orderQty; }
-    public void setOrderQty(int orderQty) { this.orderQty = orderQty; }
+    public int getOrderQty() {
+        return orderQty;
+    }
 
-    public LocalDateTime getCurrentIssue() { return currentIssue; }
-    public void setCurrentIssue(LocalDateTime currentIssue) { this.currentIssue = currentIssue; }
+    public void setOrderQty(int orderQty) {
+        this.orderQty = orderQty;
+    }
+
+    public LocalDateTime getCurrentIssue() {
+        return currentIssue;
+    }
+
+    public void setCurrentIssue(LocalDateTime currentIssue) {
+        this.currentIssue = currentIssue;
+    }
+
+    // REMOVED @Override - This method does NOT override anything from parent
+    // If you want to keep it, remove the @Override annotation
+    public void sellItem() {
+        System.out.println("Selling Magazine: " + getTitle() + " | Price: " + getPrice());
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -49,11 +68,5 @@ public class MagazineEntity extends PublicationEntity {
                 "orderQty=" + orderQty +
                 ", currentIssue=" + currentIssue +
                 "} " + super.toString();
-    }
-
-    @Override
-    public void sellItem() {
-        System.out.println("Selling Magazine");
-
     }
 }

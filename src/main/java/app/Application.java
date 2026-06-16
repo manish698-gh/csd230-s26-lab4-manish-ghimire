@@ -12,8 +12,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.List;
-
 @SpringBootApplication
 public class Application {
 
@@ -30,7 +28,8 @@ public class Application {
     public CommandLineRunner demo(
             BookRepository bookRepository,
             UserRepository userRepository,
-            TicketEntityRepository ticketRepository) {
+            TicketEntityRepository ticketRepository,
+            FootballRepository footballRepository) {  // Add this
         return (args) -> {
             Faker faker = new Faker();
 
@@ -54,7 +53,42 @@ public class Application {
                 System.out.println(">> Seeded 2 Tickets");
             }
 
-            // 3. Seed Default Users
+            // 3. Seed Football Items
+            if (footballRepository.count() == 0) {
+                // Football 1: Soccer Ball
+                FootballEntity football1 = new FootballEntity();
+                football1.setSize("5");
+                football1.setMaterial("Leather");
+                football1.setBrand("Adidas");
+                football1.setCondition("New");
+                football1.setPrice(29.99);      // ← Now this works
+                football1.setQuantity(10);      // ← Now this works
+                footballRepository.save(football1);
+
+                // Football 2: Football Boots
+                FootballEntity football2 = new FootballEntity();
+                football2.setSize("42");
+                football2.setMaterial("Synthetic");
+                football2.setBrand("Nike");
+                football2.setCondition("Excellent");
+                football2.setPrice(89.99);      // ← Now this works
+                football2.setQuantity(5);       // ← Now this works
+                footballRepository.save(football2);
+
+                // Football 3: Goalie Gloves
+                FootballEntity football3 = new FootballEntity();
+                football3.setSize("L");
+                football3.setMaterial("Latex");
+                football3.setBrand("Puma");
+                football3.setCondition("Good");
+                football3.setPrice(39.99);      // ← Now this works
+                football3.setQuantity(8);       // ← Now this works
+                footballRepository.save(football3);
+
+                System.out.println(">> Seeded 3 Football Items");
+            }
+
+            // 4. Seed Users
             if (userRepository.count() == 0) {
                 userRepository.save(new UserEntity("admin", passwordEncoder().encode("admin"), "ADMIN"));
                 userRepository.save(new UserEntity("user", passwordEncoder().encode("user"), "USER"));

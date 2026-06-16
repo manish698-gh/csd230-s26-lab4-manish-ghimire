@@ -12,7 +12,7 @@ public class BookEntity extends PublicationEntity {
 
     public BookEntity() {}
 
-    public BookEntity(String author, String title, Double price, Integer copies) { // Changed to Wrappers
+    public BookEntity(String author, String title, Double price, Integer copies) {
         this.author = author;
         this.setTitle(title);
         this.setPrice(price);
@@ -20,12 +20,17 @@ public class BookEntity extends PublicationEntity {
     }
 
     // Getters and Setters
-    public String getAuthor() { return author; }
-    public void setAuthor(String author) { this.author = author; }
+    public String getAuthor() {
+        return author;
+    }
 
-    @Override
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    // REMOVED @Override - This method does NOT override anything from parent
     public void sellItem() {
-        System.out.println("Selling Book");
+        System.out.println("Selling Book: " + getTitle() + " | Author: " + author + " | Price: " + getPrice());
     }
 
     @Override

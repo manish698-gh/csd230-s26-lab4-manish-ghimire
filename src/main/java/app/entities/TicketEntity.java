@@ -1,34 +1,45 @@
 package app.entities;
 
-import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
-
 import java.util.Objects;
 
 @Entity
-@DiscriminatorValue("TICKET")
 public class TicketEntity extends ProductEntity {
-    private String description;
-    private Double price; // Changed to Double
 
+    private String name;
+    private Double price;
 
-    public TicketEntity() {}
+    // Default constructor (required by JPA)
+    public TicketEntity() {
+        super();
+    }
 
-    public TicketEntity(String description, Double price) {
-        this.description = description;
+    // Parameterized constructor
+    public TicketEntity(String name, Double price) {
+        super();
+        this.name = name;
         this.price = price;
     }
 
     // Getters and Setters
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public String getName() {
+        return name;
+    }
 
-    public Double getPrice() { return price; }
-    public void setPrice(Double price) { this.price = price; }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-    @Override
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
     public void sellItem() {
-        System.out.println("Selling Ticket: " + description);
+        System.out.println("Selling Ticket: " + name + " | Price: " + price);
     }
 
     @Override
@@ -36,19 +47,20 @@ public class TicketEntity extends ProductEntity {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         TicketEntity that = (TicketEntity) o;
-        return Objects.equals(description, that.description) && Objects.equals(price, that.price);
+        return Objects.equals(name, that.name) &&
+                Objects.equals(price, that.price);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), description, price);
+        return Objects.hash(super.hashCode(), name, price);
     }
 
     @Override
     public String toString() {
         return "TicketEntity{" +
-                "description='" + description + '\'' +
+                "name='" + name + '\'' +
                 ", price=" + price +
-                "} " + super.toString();
+                '}';
     }
 }

@@ -1,6 +1,6 @@
 package app.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnore; // VITAL IMPORT
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
@@ -11,32 +11,33 @@ import java.util.UUID;
 @Table(name = "products")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "product_type", discriminatorType = DiscriminatorType.STRING)
-public abstract class ProductEntity implements Serializable, SaleableItem {
+public abstract class ProductEntity implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToMany(mappedBy = "products")
-    @JsonIgnore // FIX: Prevents infinite recursion with CartEntity
+    @JsonIgnore
     private Set<CartEntity> carts = new java.util.HashSet<>();
 
-    @JsonIgnore // Optional: Hide UUID internal field from JSON output to keep it clean
+    @JsonIgnore
     private String productId;
+
+    // ADD THESE FIELDS IF MISSING
+    private Double price;
+    private Integer quantity;
 
     public ProductEntity() {
         setProductId(UUID.randomUUID().toString());
     }
 
-    // ... Keep Getters and Setters ...
-
-    public Set<CartEntity> getCarts() {
-        return carts;
+    public ProductEntity(String productId, Double price) {
+        this.productId = productId;
+        this.price = price;
     }
 
-    public void setCarts(Set<CartEntity> carts) {
-        this.carts = carts;
-    }
-
+    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -51,6 +52,31 @@ public abstract class ProductEntity implements Serializable, SaleableItem {
 
     public void setProductId(String productId) {
         this.productId = productId;
+    }
+
+    // ADD THESE GETTERS AND SETTERS
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public Set<CartEntity> getCarts() {
+        return carts;
+    }
+
+    public void setCarts(Set<CartEntity> carts) {
+        this.carts = carts;
     }
 
     @Override
@@ -70,6 +96,8 @@ public abstract class ProductEntity implements Serializable, SaleableItem {
         return "ProductEntity{" +
                 "id=" + id +
                 ", productId='" + productId + '\'' +
+                ", price=" + price +
+                ", quantity=" + quantity +
                 '}';
     }
 
